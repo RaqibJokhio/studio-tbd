@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+:root {
+  /* Surfaces */
+  --paper: #f0efea;
+  --hero-1: #f7f8fb;
+  --hero-2: #eaedf3;
+  --hero-3: #dde2ec;
+
+  /* Text */
+  --ink: #0d1017;
+  --ink-2: #4a4e58;
+  --muted: #7c818c;
+
+  /* Line */
+  --line: #deddd6;
+
+  /* Accent gradient */
+  --accent-indigo: #3d50ff;
+  --accent-cyan: #00c6c0;
+  --accent-violet: #7c4dff;
+}
+
+@theme inline {
+  /* Surfaces */
+  --color-paper: var(--paper);
+  --color-hero-1: var(--hero-1);
+  --color-hero-2: var(--hero-2);
+  --color-hero-3: var(--hero-3);
+
+  /* Text */
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+
+  /* Line */
+  --color-line: var(--line);
+
+  /* Accent gradient */
+  --color-accent-indigo: var(--accent-indigo);
+  --color-accent-cyan: var(--accent-cyan);
+  --color-accent-violet: var(--accent-violet);
+
+  /* Fonts — injected on <html> by next/font (see app/layout.js) */
+  --font-grotesk: var(--font-grotesk);
+  --font-inter: var(--font-inter);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Lenis drives scrolling itself once mounted; native smooth scrolling fights
+   its per-frame scrollTo calls and produces stutter. The rule above stays as
+   the fallback for reduced-motion users, where Lenis never initialises. */
+html.lenis {
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+.accent-gradient {
+  background-image: linear-gradient(
+    120deg,
+    var(--accent-indigo),
+    var(--accent-cyan),
+    var(--accent-violet)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+::selection {
+  background: var(--accent-indigo);
+  color: #ffffff;
+}
